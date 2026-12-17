@@ -1,0 +1,8 @@
+{
+  "name": "Tesla AETHERIS L023 v7",
+  "description": "Live Production Mode: Tesla AETHERIS L023 v7 Sovereign. Hyperliquid L1 Mag 7 Engine & Weekly Founder Payroll, Field Labs Diagnostics, Paystand B2B, Grab Holdings Super-App, Aetheris HydroSyn77 Battery. Authority: Omega Phanuel Level 0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

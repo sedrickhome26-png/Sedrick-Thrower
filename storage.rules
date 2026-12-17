@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+    
+    match /diagnostics/{fileName} {
+      // Allow any user to upload reports to diagnostics folder
+      // In production, we'd add auth checks here.
+      allow write: if request.resource.size < 5 * 1024 * 1024; // 5MB limit
+      allow read: if true;
+    }
+  }
+}

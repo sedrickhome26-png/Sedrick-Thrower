@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    
+    function isValidDiagnosticReport(data) {
+      return data.keys().hasAll(['reportId', 'timestamp', 'url', 'category']) &&
+             data.keys().size() == 4 &&
+             data.reportId is string && data.reportId.size() <= 128 &&
+             data.timestamp is timestamp &&
+             data.url is string && data.url.size() <= 1024 &&
+             data.category is string && data.category in ['ENVIRONMENTAL', 'SPECTROMETRY', 'FLEET_UPLINK'];
+    }
+
+    match /diagnostics/{diagnosticId} {
+      // Anyone can create a diagnostic report for now, but we restrict the shape
+      allow create: if isValidId(diagnosticId) && 
+                       isValidDiagnosticReport(incoming()) &&
+                       incoming().reportId == diagnosticId;
+                       
+      // Open reads for diagnostic reports for the telemetry dashboard
+      allow read: if true;
+    }
+  }
+}
